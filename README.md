@@ -11,6 +11,8 @@ A tiny sit/stand timer. Run `unsit` and it counts 40 minutes of sitting, then
 icon shows the current phase and the time left; its menu has **Skip** and
 **Stop**. No settings, no history, no network.
 
+<img src="assets/demo.gif" width="400" alt="The unsit tray icon counting down Sit 3m, with its menu open showing Skip and Stop, and the words Got your back">
+
 Runs on macOS 13+, Windows 10/11 and Linux desktops with a system tray.
 
 ## Usage
@@ -25,10 +27,14 @@ Stop it from the tray menu or with Ctrl-C. `unsit --help` lists all flags.
 
 ## Install
 
-| Platform      | Command                                     |
-|---------------|---------------------------------------------|
-| macOS         | `brew install marcelheidebrecht/tap/unsit`  |
-| Windows 10/11 | `winget install unsit`                      |
+| Platform      | Command                                       |
+|---------------|-----------------------------------------------|
+| macOS         | `brew install marcelheidebrecht/tap/unsit`    |
+| Windows 10/11 | `winget install unsit` (in review, see below) |
+
+The winget package is not available yet: its
+[pull request](https://github.com/microsoft/winget-pkgs/pull/471428) is waiting
+for review by the winget moderators. Until it is merged, use `install.ps1` below.
 
 Linux, or no package manager:
 
