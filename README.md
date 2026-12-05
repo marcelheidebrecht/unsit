@@ -58,6 +58,30 @@ curl -fsSL https://raw.githubusercontent.com/marcelheidebrecht/unsit/main/instal
 irm https://raw.githubusercontent.com/marcelheidebrecht/unsit/main/install.ps1 | iex
 ```
 
+<details>
+<summary><b>Verify a download</b></summary>
+
+Each release signs `checksums.txt` with a post-quantum key (ML-DSA-65+Ed25519,
+RFC 9980); its public half is [`signing-key.asc`](signing-key.asc), fingerprint
+`0F63BDCD699A15CBB44C55141C57485789B55F5D2B223A95E0EA8580D102646C`.
+
+```sh
+base=https://github.com/marcelheidebrecht/unsit/releases/latest/download
+curl -fLO $base/checksums.txt -O $base/checksums.txt.sig
+curl -fLO https://raw.githubusercontent.com/marcelheidebrecht/unsit/main/signing-key.asc
+sqv --keyring signing-key.asc --signature-file checksums.txt.sig checksums.txt
+sha256sum --ignore-missing -c checksums.txt    # macOS: shasum -a 256 --ignore-missing -c
+```
+
+`sqv` is Sequoia's verifier. It needs Sequoia 2.4 or later built with
+OpenSSL: Fedora 45, Ubuntu 26.10 and Homebrew (`brew install sequoia-sq`, then
+`sq verify --signer-file signing-key.asc --signature-file checksums.txt.sig
+checksums.txt`) have it; Ubuntu 24.04 and 26.04, Debian 13 and Arch do not
+yet. Everywhere, `gh attestation verify <file> -R marcelheidebrecht/unsit`
+checks the file's GitHub build provenance instead (not post-quantum).
+
+</details>
+
 ### Uninstall
 
 | Installed with | Remove with                                                                               |

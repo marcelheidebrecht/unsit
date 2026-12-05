@@ -57,6 +57,13 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: stable
+      # A throwaway key, so signing is tested without the release secret.
+      - run: |
+          brew install sequoia-sq
+          sq --home=none key generate --own-key --profile rfc9580 --cipher-suite mldsa65-ed25519 \
+            --can-sign --cannot-encrypt --cannot-authenticate --without-password --name ci \
+            --output "$RUNNER_TEMP/key.pgp" --rev-cert "$RUNNER_TEMP/rev.pgp"
+          echo "SIGNING_KEY_FILE=$RUNNER_TEMP/key.pgp" >> "$GITHUB_ENV"
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           version: "~> v2" # 2.19+ for the cask install_steps

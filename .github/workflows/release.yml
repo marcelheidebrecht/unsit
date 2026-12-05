@@ -23,6 +23,13 @@ jobs:
         with:
           go-version: stable
       - run: go test ./...
+      # sq signs checksums.txt with the post-quantum key (see .goreleaser.yaml).
+      - run: |
+          brew install sequoia-sq
+          printf '%s\n' "$SIGNING_KEY" > "$RUNNER_TEMP/signing-key.pgp"
+          echo "SIGNING_KEY_FILE=$RUNNER_TEMP/signing-key.pgp" >> "$GITHUB_ENV"
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           version: "~> v2" # 2.19+ for the cask install_steps

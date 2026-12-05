@@ -37,6 +37,19 @@ archives:
 checksum:
   name_template: checksums.txt
 
+# checksums.txt.sig: a detached OpenPGP signature over the checksums, so one
+# signature covers every file. The key is ML-DSA-65+Ed25519 (RFC 9980,
+# post-quantum); signing-key.asc is its public half. See RELEASING.md.
+signs:
+  - artifacts: checksum
+    cmd: sq
+    args:
+      - --home=none
+      - sign
+      - "--signer-file={{ .Env.SIGNING_KEY_FILE }}"
+      - "--signature-file=${signature}"
+      - "${artifact}"
+
 release:
   prerelease: auto # tags like v1.0.0-rc1
 
