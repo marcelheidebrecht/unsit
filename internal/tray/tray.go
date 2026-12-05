@@ -17,10 +17,9 @@ import (
 )
 
 var (
-	status      *systray.MenuItem
-	shownText   string
-	shownIcon   []byte
-	shortPhases = map[timer.Phase]string{timer.Sitting: "Sit", timer.Standing: "Stand"}
+	status    *systray.MenuItem
+	shownText string
+	shownIcon []byte
 )
 
 // Run shows the tray icon, first displaying first, and blocks until ctx is
@@ -106,8 +105,8 @@ func Show(s timer.State) {
 }
 
 // describe returns the status line for the menu and tooltip, and the short
-// title for the macOS menu bar.
+// title for the macOS menu bar, where the icon already shows the phase.
 func describe(s timer.State) (text, title string) {
 	mins := int((s.Left + time.Minute - 1) / time.Minute) // rounded up: never "0 min left"
-	return fmt.Sprintf("%s · %d min left", s.Phase, mins), fmt.Sprintf("%s %dm", shortPhases[s.Phase], mins)
+	return fmt.Sprintf("%s · %d min left", s.Phase, mins), fmt.Sprintf("%dm", mins)
 }
