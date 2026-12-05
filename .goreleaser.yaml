@@ -96,7 +96,9 @@ winget:
     publisher_support_url: "https://github.com/{{ .Env.GITHUB_REPOSITORY_OWNER }}/unsit/issues"
     release_notes_url: "https://github.com/{{ .Env.GITHUB_REPOSITORY_OWNER }}/unsit/releases/tag/{{ .Tag }}"
     tags: [standing-desk, sit-stand, timer, reminder, health]
-    skip_upload: auto
+    # Paused until Microsoft merges the first pull request (1.1.0); set back
+    # to auto then. See RELEASING.md.
+    skip_upload: true
     # Pushes the manifest to your fork of winget-pkgs and opens a PR upstream.
     repository:
       owner: "{{ .Env.GITHUB_REPOSITORY_OWNER }}"

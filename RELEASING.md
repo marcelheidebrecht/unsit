@@ -56,6 +56,11 @@ publishing on every push, so a broken release config shows up before you tag.
    closely; until it merges, `winget install unsit` finds nothing and
    Windows users need `install.ps1`.
 
+   While that first pull request (1.1.0) is open, `skip_upload` under
+   `winget` is `true`, so releases open no further pull requests. Set it
+   back to `auto` once it merges, and submit the versions released in
+   between by hand if you want them listed.
+
 ## Cutting a release
 
 ```sh
