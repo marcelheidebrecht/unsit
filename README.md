@@ -41,7 +41,7 @@ Linux packages (Debian/Ubuntu, Fedora, Arch/Omarchy; use `arm64` for ARM):
 ```sh
 curl -fLO https://github.com/marcelheidebrecht/unsit/releases/latest/download/unsit_amd64.deb && sudo apt install ./unsit_amd64.deb
 sudo dnf install https://github.com/marcelheidebrecht/unsit/releases/latest/download/unsit_amd64.rpm
-sudo pacman -U https://github.com/marcelheidebrecht/unsit/releases/latest/download/unsit_amd64.pkg.tar.zst
+curl -fLO https://github.com/marcelheidebrecht/unsit/releases/latest/download/unsit_amd64.pkg.tar.zst && sudo pacman -U ./unsit_amd64.pkg.tar.zst
 ```
 
 They don't update themselves: run the command again for a new version.
