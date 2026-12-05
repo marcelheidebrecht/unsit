@@ -36,7 +36,17 @@ The winget package is not available yet: its
 [pull request](https://github.com/microsoft/winget-pkgs/pull/471428) is waiting
 for review by the winget moderators. Until it is merged, use `install.ps1` below.
 
-Linux, or no package manager:
+Linux packages (Debian/Ubuntu, Fedora, Arch/Omarchy; use `arm64` for ARM):
+
+```sh
+curl -fLO https://github.com/marcelheidebrecht/unsit/releases/latest/download/unsit_amd64.deb && sudo apt install ./unsit_amd64.deb
+sudo dnf install https://github.com/marcelheidebrecht/unsit/releases/latest/download/unsit_amd64.rpm
+sudo pacman -U https://github.com/marcelheidebrecht/unsit/releases/latest/download/unsit_amd64.pkg.tar.zst
+```
+
+They don't update themselves: run the command again for a new version.
+
+Any Linux, or no package manager:
 
 ```sh
 # macOS, Linux: installs to ~/.local/bin
@@ -54,6 +64,7 @@ irm https://raw.githubusercontent.com/marcelheidebrecht/unsit/main/install.ps1 |
 |----------------|-------------------------------------------------------------------------------------------|
 | Homebrew       | `brew uninstall --zap unsit`                                                              |
 | winget         | `winget uninstall unsit`                                                                  |
+| Linux package  | `sudo apt remove unsit`, `sudo dnf remove unsit` or `sudo pacman -R unsit`                |
 | `install.sh`   | `rm ~/.local/bin/unsit`                                                                   |
 | `install.ps1`  | `irm https://raw.githubusercontent.com/marcelheidebrecht/unsit/main/uninstall.ps1 \| iex` |
 

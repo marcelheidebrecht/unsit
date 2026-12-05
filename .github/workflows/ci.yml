@@ -63,7 +63,6 @@ jobs:
           args: release --snapshot --clean
         env:
           HOMEBREW_TAP_TOKEN: unused
-          AUR_KEY: unused
           WINGET_TOKEN: unused
       - name: darwin binaries run on macOS 13
         run: |

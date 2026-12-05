@@ -6,17 +6,15 @@ cross-compile). It:
 
 1. runs the tests,
 2. builds linux amd64/arm64, darwin arm64/amd64 and windows amd64 with
-   GoReleaser, and publishes a GitHub release with the archives and
-   `checksums.txt`,
+   GoReleaser, and publishes a GitHub release with the archives, `.deb`,
+   `.rpm` and Arch (`.pkg.tar.zst`) packages for Linux, and `checksums.txt`,
 3. attests the archives' build provenance,
 4. updates the Homebrew cask in `marcelheidebrecht/homebrew-tap`,
-5. pushes `PKGBUILD` and `.SRCINFO` to the AUR package `unsit-bin`, unless
-   the `AUR_KEY` secret is unset,
-6. pushes a winget manifest to your fork of `winget-pkgs` and opens a pull
-   request against `microsoft/winget-pkgs`.
+5. pushes a winget manifest to your fork of `winget-pkgs` and opens a pull
+   request against `microsoft/winget-pkgs` (paused for now, see winget below).
 
 Tags with a pre-release suffix (`v1.1.0-rc1`) make a GitHub pre-release and
-skip steps 4 to 6.
+skip steps 4 and 5.
 
 The `release-snapshot` job in `ci.yml` runs the same build without
 publishing on every push, so a broken release config shows up before you tag.
@@ -28,24 +26,7 @@ publishing on every push, so a broken release config shows up before you tag.
    access token with *Contents: read and write* on that repository only, and
    save it as the repository secret `HOMEBREW_TAP_TOKEN`.
 
-2. **AUR.** Create an account on <https://aur.archlinux.org>. Make a key for
-   CI only, without a passphrase:
-
-   ```sh
-   ssh-keygen -t ed25519 -N '' -C 'unsit release' -f aur_unsit
-   ```
-
-   Add `aur_unsit.pub` to your AUR account (My Account > SSH Public Key), save
-   the contents of `aur_unsit` as the secret `AUR_KEY`, then delete both files.
-   The first release creates the `unsit-bin` package. The generated
-   `PKGBUILD` has no `# Maintainer:` line; add `aurs[0].maintainers` to
-   `.goreleaser.yaml` if you want one.
-
-   AUR sign-ups were closed in October 2026. Until you have an account,
-   leave `AUR_KEY` unset: releases then skip the AUR. Once `unsit-bin` is
-   up, add it back to the install and uninstall tables in `README.md`.
-
-3. **winget.** Fork `microsoft/winget-pkgs` into your account. Create a
+2. **winget.** Fork `microsoft/winget-pkgs` into your account. Create a
    classic personal access token with the `public_repo` scope (opening a pull
    request on a repository you don't own needs a classic token) and save it
    as the secret `WINGET_TOKEN`. The package identifier is
@@ -68,8 +49,8 @@ git tag -a v1.0.0 -m "v1.0.0"
 git push origin v1.0.0
 ```
 
-Then check that `brew install marcelheidebrecht/tap/unsit`, `yay -S unsit-bin` (once
-the package is up) and, once Microsoft has merged the pull request,
+Then check that `brew install marcelheidebrecht/tap/unsit`, the Linux
+packages from the release and, once Microsoft has merged the pull request,
 `winget install unsit` install the new version.
 
 ## Signing
@@ -81,3 +62,14 @@ signing and notarizing through GoReleaser's `notarize` section, which needs a
 paid Apple Developer account. On Windows, `install.ps1` downloads with
 PowerShell, which does not mark files as coming from the internet, so
 SmartScreen does not prompt; signing would still help reputation checks.
+
+## Future work
+
+- **AUR.** An `unsit-bin` package would give Arch and Omarchy users
+  `yay -S unsit` with updates. The release config pushed it until December
+  2026, but AUR account sign-ups have been closed since mid-2026 after a wave
+  of malicious packages, so it never ran and was removed. Once sign-ups
+  reopen, add GoReleaser's `aurs` section back with an SSH key secret.
+- **Package repositories.** The Linux packages are plain downloads without
+  automatic updates. An apt/dnf repository or Flathub would add updates, at
+  the cost of hosting or a review and sandbox permissions for the tray.

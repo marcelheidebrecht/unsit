@@ -65,22 +65,20 @@ homebrew_casks:
     zap:
       trash: ["~/Library/LaunchAgents/unsit.plist"]
 
-aurs:
-  - name: unsit-bin
+nfpms:
+  # .deb, .rpm and Arch packages on the GitHub release, no repository: users
+  # download them, so no version in the name (releases/latest/download works).
+  - file_name_template: "{{ .PackageName }}_{{ .Arch }}"
+    formats: [deb, rpm, archlinux]
     description: Tiny sit/stand timer for the system tray
     homepage: "https://github.com/{{ .Env.GITHUB_REPOSITORY_OWNER }}/unsit"
+    maintainer: "unsit <https://github.com/{{ .Env.GITHUB_REPOSITORY_OWNER }}/unsit/issues>"
     license: MIT
-    private_key: "{{ .Env.AUR_KEY }}"
-    git_url: ssh://aur@aur.archlinux.org/unsit-bin.git
-    # Skipped while the AUR_KEY secret is unset (see RELEASING.md); auto skips
-    # pre-releases.
-    skip_upload: '{{ if isEnvSet "AUR_KEY" }}auto{{ else }}true{{ end }}'
-    provides: [unsit]
-    conflicts: [unsit]
-    package: |-
-      install -Dm755 ./unsit "${pkgdir}/usr/bin/unsit"
-      install -Dm644 ./LICENSE "${pkgdir}/usr/share/licenses/unsit/LICENSE"
-    commit_msg_template: "Update to {{ .Tag }}"
+    archlinux:
+      packager: unsit <https://github.com/marcelheidebrecht/unsit/issues> # not templated
+    contents:
+      - src: LICENSE
+        dst: /usr/share/licenses/unsit/LICENSE
 
 winget:
   - name: unsit
