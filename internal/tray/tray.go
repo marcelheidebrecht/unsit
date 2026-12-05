@@ -66,16 +66,17 @@ func Run(ctx context.Context, first timer.State, start func(ctx context.Context,
 				return
 			}
 			started()
-			// Quit only once the tray is up; earlier, it can be lost.
 			go func() {
 				select {
 				case <-stop.ClickedCh:
 				case <-ctx.Done():
 				}
 				cancel()
-				systray.Quit()
 			}()
 			start(ctx, skip.ClickedCh)
+			// Quit only once the tray is up (earlier, it can be lost) and
+			// start has returned (a Show still running would hit a closed tray).
+			systray.Quit()
 		}()
 	}, nil)
 	if state.Load() == gaveUp {
